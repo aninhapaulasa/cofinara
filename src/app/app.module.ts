@@ -16,34 +16,33 @@ import { AuthGuard } from '../../auth.guard';
 import { AuthService } from '../../auth.service';
 import { AcessoNegadoComponent } from './acesso-negado/acesso-negado.component';
 import { ModalNotCadastroComponent } from './modal-not-cadastro/modal-not-cadastro.component';
-import { SingletonRouterService } from 'src/services/singletonRouter.service';
+import { SingletonRouterService } from '../services/singletonRouter.service';
 
 import {MatCardModule} from '@angular/material/card';
 import { LoginComponent } from './login/login.component';
 @NgModule({
-  declarations: [
-    AppComponent,
-    HeaderComponent,
-    ContentComponent,
-    FooterComponent,
-    CadastroClientesComponent,
-    HomeLogadaComponent,
-    CadastroConcluidoComponent,
-    AcessoNegadoComponent,
-    ModalNotCadastroComponent,
-    LoginComponent
-  ],
-  imports: [
-    BrowserModule,
-    BrowserAnimationsModule,
-    MatDialogModule,
-    AppRoutingModule,
-    ReactiveFormsModule,
-    MatCardModule
-  ],
-  providers: [AuthGuard, AuthService, SingletonRouterService],
-  entryComponents: [ModalNotCadastroComponent],
-  bootstrap: [AppComponent],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA]
+    declarations: [
+        AppComponent,
+        HeaderComponent,
+        ContentComponent,
+        FooterComponent,
+        CadastroClientesComponent,
+        HomeLogadaComponent,
+        CadastroConcluidoComponent,
+        AcessoNegadoComponent,
+        ModalNotCadastroComponent,
+        LoginComponent
+    ],
+    imports: [
+        BrowserModule,
+        BrowserAnimationsModule,
+        MatDialogModule,
+        AppRoutingModule,
+        ReactiveFormsModule,
+        MatCardModule
+    ],
+    providers: [AuthGuard, AuthService, SingletonRouterService],
+    bootstrap: [AppComponent],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class AppModule { }

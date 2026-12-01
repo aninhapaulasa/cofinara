@@ -1,14 +1,17 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder } from '@angular/forms';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { UntypedFormBuilder } from '@angular/forms';
 import { Router } from '@angular/router';
-import { MatDialog } from '@angular/material';
+import { MatDialog } from '@angular/material/dialog';
 import { ModalNotCadastroComponent } from '../modal-not-cadastro/modal-not-cadastro.component';
-import { SingletonRouterService } from 'src/services/singletonRouter.service';
+import { SingletonRouterService } from '../../services/singletonRouter.service';
+import { AuthService } from '../../../auth.service';
 
 @Component({
-  selector: 'app-header',
-  templateUrl: './header.component.html',
-  styleUrls: ['./header.component.css']
+    selector: 'app-header',
+    templateUrl: './header.component.html',
+    styleUrls: ['./header.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class HeaderComponent implements OnInit {
   formLogin;
@@ -19,8 +22,9 @@ export class HeaderComponent implements OnInit {
   getCadastro;
   message;
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private router: Router,
+    private authService: AuthService,
     public dialog: MatDialog) { }
 
   ngOnInit() {
@@ -43,9 +47,8 @@ export class HeaderComponent implements OnInit {
     }
   }
   login() {
-    this.getCadastro = JSON.parse(localStorage.getItem('cadastro'));
     const cpfDigitado = this.formLogin.get('cpf').value;
-    if (this.getCadastro && this.getCadastro['cpf'] === cpfDigitado) {
+    if (this.authService.login(cpfDigitado)) {
       this.router.navigate(['home-logada']);
     } else {
       this.openDialog();

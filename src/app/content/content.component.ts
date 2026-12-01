@@ -1,11 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import * as Typed from 'typed.js';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-content',
-  templateUrl: './content.component.html',
-  styleUrls: ['./content.component.css']
+    selector: 'app-content',
+    templateUrl: './content.component.html',
+    styleUrls: ['./content.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ContentComponent implements OnInit {
 
@@ -13,7 +15,7 @@ export class ContentComponent implements OnInit {
   ngOnInit() {
     const options = {
       stringsElement: '#typed-strings',
-      strings: ['Bem Vindo ao A-A', 'Sinta-se à vontade', 'A-A'],
+      strings: ['Bem-vindo ao Cofinara', 'Sinta-se à vontade', 'Cofinara'],
       typeSpeed: 100,
       backSpeed: 100,
       backDelay: 200,
@@ -25,7 +27,6 @@ export class ContentComponent implements OnInit {
     };
 
     const typed = new Typed('.typing-element', options);
-    localStorage.removeItem('cadastro');
   }
 
   gotoCadastroClientes() {

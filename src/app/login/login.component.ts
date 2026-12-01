@@ -1,14 +1,16 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder } from '@angular/forms';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { UntypedFormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ModalNotCadastroComponent } from '../modal-not-cadastro/modal-not-cadastro.component';
-import { MatDialog } from '@angular/material';
+import { MatDialog } from '@angular/material/dialog';
+import { AuthService } from '../../../auth.service';
 
 @Component({
-  selector: 'app-login',
-  templateUrl: './login.component.html',
-  styleUrls: ['./login.component.css']
-
+    selector: 'app-login',
+    templateUrl: './login.component.html',
+    styleUrls: ['./login.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class LoginComponent implements OnInit {
   formLogin;
@@ -19,13 +21,14 @@ export class LoginComponent implements OnInit {
   getCadastro;
   message;
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private router: Router,
+    private authService: AuthService,
     public dialog: MatDialog) { }
 
   ngOnInit() {
     this.formLogin = this.fb.group({
-      cpf: ['']
+      cpf: ['', [Validators.required, Validators.pattern(/^\d{11}$/)]]
     });
   }
   onlynumber(evt) {
@@ -42,9 +45,12 @@ export class LoginComponent implements OnInit {
   }
 
   login() {
-    this.getCadastro = JSON.parse(localStorage.getItem('cadastro'));
+    if (this.formLogin.invalid) {
+      this.formLogin.markAllAsTouched();
+      return;
+    }
     const cpfDigitado = this.formLogin.get('cpf').value;
-    if (this.getCadastro && this.getCadastro['cpf'] === cpfDigitado) {
+    if (this.authService.login(cpfDigitado)) {
       this.router.navigate(['home-logada']);
     } else {
       this.openDialog();
@@ -62,10 +68,6 @@ export class LoginComponent implements OnInit {
   }
   gotoCadastroClientes() {
     this.router.navigate(['cadastro-clientes']);
-   }
-
-   gotoLogada() {
-    this.router.navigate(['home-logada']);
    }
 
 }

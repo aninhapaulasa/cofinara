@@ -4,6 +4,7 @@
       <div class="titulo-cad">
         <h3 class="text-center">CADASTRO</h3>
       </div>
+      <p class="mt-3">Demonstração local: os dados ficam neste navegador e não são protegidos por autenticação.</p>
       
       <form class="mt-5" (ngSubmit)='cadastro()' [formGroup]='formCadastro'>
         <fieldset>
@@ -11,20 +12,29 @@
           <table cellspacing="10">
             <div>
               <div style="text-align: right;" class="row">
+                <div class="col-6"><label for="nome">Nome:</label></div>
+                <div class="col-6"><input id="nome" class="form-control cadastro" type="text" formControlName="nome" required></div>
+              </div>
+              <div style="text-align: right;" class="row">
+                <div class="col-6"><label for="cpf-cadastro">CPF:</label></div>
+                <div class="col-6"><input id="cpf-cadastro" class="form-control cadastro" type="text" inputmode="numeric" maxlength="11" formControlName="cpf" required></div>
+              </div>
+              <p *ngIf="formCadastro.touched && formCadastro.invalid" role="alert">Informe nome e CPF com 11 dígitos; se preenchido, o e-mail deve ser válido.</p>
+              <div style="text-align: right;" class="row">
                 <div class="col-6">
-                  <label>CNPJ:</label>
+                  <label for="cnpj">CNPJ:</label>
                 </div>
                 <div class="col-6">
-                  <input class="form-control cadastro" type="text" name="cnpj" size="14" maxlength="11">
+                  <input id="cnpj" class="form-control cadastro" type="text" name="cnpj" inputmode="numeric" size="14" maxlength="14" formControlName="cnpj">
                 </div>
 
               </div>
               <div style="text-align: right;" class="row">
                 <div class="col-6">
-                  <label for="nome">Nome Fantasia: </label>
+                  <label for="nomeFantasia">Nome Fantasia: </label>
                 </div>
                 <div class="col-6">
-                  <input class="form-control cadastro" type="text" name="nomeFantasia">
+                  <input id="nomeFantasia" class="form-control cadastro" type="text" name="nomeFantasia" formControlName="nomeFantasia">
                 </div>
 
               </div>
@@ -33,7 +43,7 @@
                   <label for="razaoSocial">Razão Social: </label>
                 </div>
                 <div class="col-6">
-                  <input class="form-control cadastro" type="text" name="razaoSocial">
+                  <input id="razaoSocial" class="form-control cadastro" type="text" name="razaoSocial" formControlName="razaoSocial">
                 </div>
               </div>
               <br>
@@ -49,7 +59,7 @@
                   <label for="rua">Rua:</label>
                 </div>
                 <div class="col-6">
-                  <input class="form-control cadastro" type="text" name="rua">
+                  <input id="rua" class="form-control cadastro" type="text" name="rua" formControlName="rua">
                 </div>
               </div>
               <div style="text-align: right;" class="row">
@@ -57,7 +67,7 @@
                   <label for="numero">Numero:</label>
                 </div>
                 <div class="col-6">
-                  <input class="form-control cadastro" type="text" name="numero" size="4">
+                  <input id="numero" class="form-control cadastro" type="text" name="numero" size="4" formControlName="numero">
                 </div>
               </div>
               <div style="text-align: right;" class="row">
@@ -65,7 +75,7 @@
                   <label for="bairro">Bairro: </label>
                 </div>
                 <div class="col-6">
-                  <input class="form-control cadastro" type="text" name="bairro">
+                  <input id="bairro" class="form-control cadastro" type="text" name="bairro" formControlName="bairro">
                 </div>
               </div>
 
@@ -74,7 +84,7 @@
                   <label for="cidade">Cidade: </label>
                 </div>
                 <div class="col-6">
-                  <input class="form-control cadastro" type="text" name="cidade">
+                  <input id="cidade" class="form-control cadastro" type="text" name="cidade" formControlName="cidade">
                 </div>
               </div>
               <div style="text-align: right;" class="row">
@@ -82,8 +92,8 @@
                   <label for="cep">CEP: </label>
                 </div>
                 <div class="col-6">
-                  <input class="form-control cadastro" type="text" name="cep" size="5" maxlength="5"> - <input type="text" name="cep2" size="3"
-                    maxlength="3">
+                  <input id="cep" class="form-control cadastro" type="text" name="cep" size="5" maxlength="5" formControlName="cep"> - <input type="text" name="cep2" size="3"
+                    maxlength="3" aria-label="Complemento do CEP" formControlName="cep2">
                 </div>
               </div>
             </div>
@@ -91,9 +101,17 @@
         </fieldset>
         <fieldset>
           <legend>Contatos</legend>
+          <div class="row">
+            <div class="col-6"><label for="email">E-mail:</label></div>
+            <div class="col-6"><input id="email" class="form-control cadastro" type="email" formControlName="email"></div>
+          </div>
+          <div class="row">
+            <div class="col-6"><label for="telefone">Telefone:</label></div>
+            <div class="col-6"><input id="telefone" class="form-control cadastro" type="tel" formControlName="telefone"></div>
+          </div>
         </fieldset>
         <br />
-        <button type="submit" class="btn btn-outline-primary" (click)="toLogin()">Cadastrar</button>
+        <button type="submit" class="btn btn-outline-primary">Cadastrar</button>
       </form>
 
     </div>

@@ -1,12 +1,14 @@
-import { Component, ViewChild, AfterViewInit, Input, OnInit } from '@angular/core';
-import {MatDialog} from '@angular/material';
-import { SingletonRouterService } from 'src/services/singletonRouter.service';
+import { Component, ViewChild, AfterViewInit, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { SingletonRouterService } from '../services/singletonRouter.service';
 
 
 @Component({
-  selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
+    selector: 'app-root',
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AppComponent implements OnInit  {
   title = 'app';

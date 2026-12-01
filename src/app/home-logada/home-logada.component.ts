@@ -1,8 +1,11 @@
-import { Component, OnInit, ElementRef } from '@angular/core';
+import { Component, OnInit, ElementRef, ChangeDetectionStrategy } from '@angular/core';
+import { AuthService } from '../../../auth.service';
 @Component({
-  selector: 'app-home-logada',
-  templateUrl: './home-logada.component.html',
-  styleUrls: ['./home-logada.component.css']
+    selector: 'app-home-logada',
+    templateUrl: './home-logada.component.html',
+    styleUrls: ['./home-logada.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class HomeLogadaComponent implements OnInit {
   getCadastro;
@@ -11,10 +14,10 @@ export class HomeLogadaComponent implements OnInit {
   email;
   telefone;
   endereco;
-  constructor(private el: ElementRef) { }
+  constructor(private el: ElementRef, private authService: AuthService) { }
 
   ngOnInit() {
-    this.getCadastro = JSON.parse(localStorage.getItem('cadastro'));
+    this.getCadastro = this.authService.getCadastro();
     if (this.getCadastro) {
       this.nameCliente = this.getCadastro['nome'];
       this.cpfCliente = this.getCadastro['cpf'];
@@ -22,11 +25,6 @@ export class HomeLogadaComponent implements OnInit {
       this.telefone = this.getCadastro['telefone'];
       this.endereco = this.getCadastro['endereco'];
     }
-    console.log(this.cpfCliente);
-    console.log(this.nameCliente);
-    console.log(this.email);
-    console.log(this.telefone);
-    console.log(this.endereco);
   }
 
 }

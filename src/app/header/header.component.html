@@ -1,47 +1,47 @@
 <div>
   <nav class="navbar navbar-expand-lg navbar navbar-dark bg-dark">
-    <a class="navbar-brand" href="#">A-A</a>
+    <a class="navbar-brand" routerLink="/">Cofinara</a>
     <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarTogglerDemo02"
-      aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
+      aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Abrir navegação">
       <span class="navbar-toggler-icon"></span>
     </button>
     
     <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
       <ul class="navbar-nav mr-auto mt-2 mt-lg-0">
         <li class="nav-item active">
-          <a class="nav-link" href="#">Home<span class="sr-only">(current)</span></a>
+          <a class="nav-link" routerLink="/">Home</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="#">Perfil</a>
+          <a class="nav-link" routerLink="/home-logada">Perfil</a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown"
+          <a class="nav-link dropdown-toggle" href="#" id="categoriasDropdown" role="button" data-toggle="dropdown"
             aria-haspopup="true" aria-expanded="false">Categorias</a>
-          <div class="dropdown-menu" aria-labelledby="navbardropdown">
-            <a class="dropdown-item" href="#">varejo</a>
-            <a class="dropdown-item" href="#">Bebidas</a>
+          <div class="dropdown-menu" aria-labelledby="categoriasDropdown">
+            <span class="dropdown-item disabled">Varejo — indisponível</span>
+            <span class="dropdown-item disabled">Bebidas — indisponível</span>
             <div class="dropdown-divider"></div>
-              <a class="dropdown-item" href="#">carnes</a>
+            <span class="dropdown-item disabled">Carnes — indisponível</span>
           </div>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown"
+          <a class="nav-link dropdown-toggle" href="#" id="servicosDropdown" role="button" data-toggle="dropdown"
             aria-haspopup="true" aria-expanded="false">
             Serviços
           </a>
-          <div class="dropdown-menu" aria-labelledby="navbardropdown">
-            <a class="dropdown-item" href="#">Protocolo</a>
-            <a class="dropdown-item" href="#">Nova compra</a>
+          <div class="dropdown-menu" aria-labelledby="servicosDropdown">
+            <span class="dropdown-item disabled">Protocolo — indisponível</span>
+            <span class="dropdown-item disabled">Nova compra — indisponível</span>
             <div class="dropdown-divider"></div>
-            <a class="dropdown-item" href="#">Comprovante de compra</a>
+            <span class="dropdown-item disabled">Comprovante de compra — indisponível</span>
           </div>
         </li>
       </ul>
       <ul class="nav navbar-nav navbar-right navbar-nav">
         <table>
           <tr class="navbar-brand">
-            <td><button class="btn btn-outline-light" (click)="gotoCadastroClientes()"> sign up</button></td>
-            <td><button class="btn btn-outline-light" (click)="goLogin()" >sign in</button></td>
+            <td><button class="btn btn-outline-light" (click)="gotoCadastroClientes()">Cadastrar</button></td>
+            <td><button class="btn btn-outline-light" (click)="goLogin()" >Entrar</button></td>
           </tr>
         </table>
       </ul>

@@ -10,18 +10,18 @@ import { AcessoNegadoComponent } from '../acesso-negado/acesso-negado.component'
 import { LoginComponent } from '../login/login.component';
 
 const routes: Routes = [
-  { path: '', component: ContentComponent },
-  { path: 'cadastro-clientes', component: CadastroClientesComponent },
-  { path: 'cadastro-concluido', component: CadastroConcluidoComponent },
-  { path: 'home-logada', component: HomeLogadaComponent, canActivate: [AuthGuard] },
-  { path: 'acesso-negado', component: AcessoNegadoComponent},
-  { path: 'login', component: LoginComponent},
+  { path: '', component: ContentComponent, title: 'Cofinara' },
+  { path: 'cadastro-clientes', component: CadastroClientesComponent, title: 'Cadastro | Cofinara' },
+  { path: 'cadastro-concluido', component: CadastroConcluidoComponent, title: 'Cadastro concluído | Cofinara' },
+  { path: 'home-logada', component: HomeLogadaComponent, canActivate: [AuthGuard], title: 'Perfil | Cofinara' },
+  { path: 'acesso-negado', component: AcessoNegadoComponent, title: 'Acesso negado | Cofinara' },
+  { path: 'login', component: LoginComponent, title: 'Entrar | Cofinara' },
 ];
 
 @NgModule({
   imports: [
     CommonModule,
-    RouterModule.forRoot(routes)
+    RouterModule.forRoot(routes, {})
   ],
   declarations: [],
   exports: [RouterModule]

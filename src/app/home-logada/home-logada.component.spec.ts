@@ -1,14 +1,16 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { HomeLogadaComponent } from './home-logada.component';
+import { AuthService } from '../../../auth.service';
 
 describe('HomeLogadaComponent', () => {
   let component: HomeLogadaComponent;
   let fixture: ComponentFixture<HomeLogadaComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ HomeLogadaComponent ]
+      declarations: [ HomeLogadaComponent ],
+      providers: [AuthService]
     })
     .compileComponents();
   }));

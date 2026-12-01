@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { AcessoNegadoComponent } from './acesso-negado.component';
 
@@ -6,7 +6,7 @@ describe('AcessoNegadoComponent', () => {
   let component: AcessoNegadoComponent;
   let fixture: ComponentFixture<AcessoNegadoComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ AcessoNegadoComponent ]
     })

@@ -1,3 +1,5 @@
+
+/* TODO(mdc-migration): The following rule targets internal classes of card that may no longer apply for the MDC version. */
 mat-card {
     height: 250px;
     background-color: black;
@@ -35,13 +37,17 @@ h1{
     font-family: 'Times New Roman', Times, serif;
 }
 
-.col-3{
+.perfil .col-md-3{
     box-shadow: 3px 5px 3px rgb(179, 174, 174);
     border-left: 1px solid rgb(179, 177, 177);
     border-top: 1px solid rgb(179, 177, 177);
 }
-.col-9{
+.perfil .col-md-9{
     box-shadow: 3px 5px 3px rgb(179, 174, 174);
     border-left: 1px solid rgb(179, 177, 177);
     border-top: 1px solid rgb(179, 177, 177);
+}
+.perfil label {
+    display: block;
+    overflow-wrap: anywhere;
 }

@@ -1,7 +1,10 @@
 
 <div class="col-md-12 fundo" align="center">
-  <label class="form-check-label">Acesse sua conta</label>
-  <input class="form-control cpf-mask" type="text"  name="cpf" size="14" maxlength="14" placeholder="Digite seu CPF">
-  <input class="form-control" type="date" name="dt-nscto" size="9" maxlength="14">
- <button class="btn btn-outline-dark" (click)="gotoLogada()">Acessar</button>
+  <form [formGroup]="formLogin" (ngSubmit)="login()">
+    <label class="form-check-label" for="cpf-login">Acesse sua conta</label>
+    <input id="cpf-login" class="form-control cpf-mask" type="text" name="cpf" inputmode="numeric" maxlength="11" placeholder="Digite seu CPF" formControlName="cpf">
+    <p *ngIf="formLogin.touched && formLogin.invalid" role="alert">Informe o CPF com 11 dígitos.</p>
+    <button class="btn btn-outline-dark" type="submit">Acessar</button>
+  </form>
+  <p class="demo-info">Demonstração local: CPF não é senha e não oferece autenticação segura.</p>
 </div>

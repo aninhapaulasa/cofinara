@@ -1,60 +1,48 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder } from '@angular/forms';
-import { debounceTime } from 'rxjs/operators';
-import { MatDialog } from '@angular/material';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { UntypedFormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 @Component({
-  selector: 'app-cadastro-clientes',
-  templateUrl: './cadastro-clientes.component.html',
-  styleUrls: ['./cadastro-clientes.component.css']
+    selector: 'app-cadastro-clientes',
+    templateUrl: './cadastro-clientes.component.html',
+    styleUrls: ['./cadastro-clientes.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CadastroClientesComponent implements OnInit {
   formCadastro;
-  valoresForm: Object;
-  conversao;
   constructor(
-    private fb: FormBuilder,
-    public dialog: MatDialog,
+    private fb: UntypedFormBuilder,
     private router: Router) { }
 
   ngOnInit() {
-    // this.formCadastro
-    localStorage.clear();
     this.formCadastro = this.fb.group({
-      nome: [''],
-      cpf: [''],
-      email: [''],
+      nome: ['', [Validators.required, Validators.pattern(/\S/)]],
+      cpf: ['', [Validators.required, Validators.pattern(/^\d{11}$/)]],
+      cnpj: [''],
+      nomeFantasia: [''],
+      razaoSocial: [''],
+      rua: [''],
+      numero: [''],
+      bairro: [''],
+      cidade: [''],
+      cep: [''],
+      cep2: [''],
+      email: ['', Validators.email],
       telefone: [''],
-      endereco: ['']
     });
-
-    this.formCadastro.valueChanges.pipe(
-      debounceTime(1000))
-      .subscribe(res => {
-        console.log(res);
-        this.valoresForm = res;
-      });
   }
   cadastro() {
-    this.conversao = JSON.stringify(this.valoresForm);
-    console.log(this.conversao);
-    localStorage.setItem('cadastro', this.conversao);
+    if (this.formCadastro.invalid) {
+      this.formCadastro.markAllAsTouched();
+      return;
+    }
 
-    // verificar modal aqui
-    this.verificaCadastro();
-  }
-
-  verificaCadastro() {
-    setTimeout(() => {
-      if (localStorage.getItem('cadastro')) {
-        // TODO REDIRECIIONAR PARA PAGINA DE CADASTRO CONCLUIDO
-        this.router.navigate(['cadastro-concluido']);
-      } else {
-        return false;
-      }
-    }, 200);
-  }
-  toLogin() {
-    this.router.navigate(['/login']);
+    const dados = this.formCadastro.getRawValue();
+    dados.nome = dados.nome.trim();
+    const endereco = [dados.rua, dados.numero, dados.bairro, dados.cidade,
+      [dados.cep, dados.cep2].filter(Boolean).join('-')].filter(Boolean).join(', ');
+    localStorage.setItem('cadastro', JSON.stringify({ ...dados, endereco }));
+    sessionStorage.removeItem('cofinara-sessao');
+    this.router.navigate(['/cadastro-concluido']);
   }
 }
