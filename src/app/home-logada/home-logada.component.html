@@ -1,26 +1,35 @@
-<div class="container">
-  
-  <h1>Bem-vindo(a), {{nameCliente}}</h1>
+<div class="container pagina-perfil">
 
  <!--  <div class="embed-responsive embed-responsive-16by9">
     <iframe class="embed-responsive-item" src="" allowfullscreen></iframe>
   </div>
  -->
   <div class="perfil">
-    <div class="row">
-      <div class="col-12 col-md-3">
-        <p>Perfil</p>
-        <img style="width: 80px;" src="assets/images/cofinara.svg" alt="Cofinara">
-        <br><br>
-        <label>Nome:  {{nameCliente}}</label>
-        <label>CPF:  {{cpfCliente}}</label>
-        <label>Email:  {{email}}</label>
-        <label>Telefone:  {{telefone}}</label>
-        <label>Endereço:  {{endereco}}</label>
+    <div class="perfil-header">
+      <img src="assets/images/cofinara.svg" alt="Cofinara">
+      <div>
+        <p class="perfil-titulo">Perfil</p>
+        <h1>Bem-vindo(a), {{nameCliente}}</h1>
       </div>
-      <div class="col-12 col-md-9">
-        <p>As funcionalidades financeiras ainda não estão disponíveis nesta demonstração.</p>
+    </div>
+    <div class="perfil-corpo">
+      <div class="row">
+        <section class="col-12 col-md-6">
+          <h2>Informações pessoais</h2>
+          <label><span>Nome:</span> {{nameCliente}}</label>
+          <label><span>CPF:</span> {{cpfCliente}}</label>
+        </section>
+        <section class="col-12 col-md-6">
+          <h2>Contatos</h2>
+          <label><span>Email:</span> {{email}}</label>
+          <label><span>Telefone:</span> {{telefone}}</label>
+        </section>
+        <section class="col-12">
+          <h2>Endereço</h2>
+          <label><span>Endereço:</span> {{endereco}}</label>
+        </section>
       </div>
+      <p class="aviso">Esta é uma aplicação demonstrativa: outras funcionalidades ainda não estão disponíveis.</p>
     </div>
   </div>
 

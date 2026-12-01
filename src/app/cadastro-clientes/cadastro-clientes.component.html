@@ -1,119 +1,95 @@
-<div class="container" align="center">
-  <div class="row box-cadastro">
-    <div class="col-12">
-      <div class="titulo-cad">
-        <h3 class="text-center">CADASTRO</h3>
-      </div>
-      <p class="mt-3">Demonstração local: os dados ficam neste navegador e não são protegidos por autenticação.</p>
-      
-      <form class="mt-5" (ngSubmit)='cadastro()' [formGroup]='formCadastro'>
+<div class="container pagina-cadastro">
+  <div class="box-cadastro">
+    <div class="titulo-cad">
+      <h3 class="text-center">CADASTRO</h3>
+    </div>
+    <div class="corpo-cadastro">
+      <p class="aviso">Demonstração local: os dados ficam neste navegador e não são protegidos por autenticação.</p>
+
+      <form (ngSubmit)='cadastro()' [formGroup]='formCadastro'>
         <fieldset>
           <legend>Informações</legend>
-          <table cellspacing="10">
-            <div>
-              <div style="text-align: right;" class="row">
-                <div class="col-6"><label for="nome">Nome:</label></div>
-                <div class="col-6"><input id="nome" class="form-control cadastro" type="text" formControlName="nome" required></div>
-              </div>
-              <div style="text-align: right;" class="row">
-                <div class="col-6"><label for="cpf-cadastro">CPF:</label></div>
-                <div class="col-6"><input id="cpf-cadastro" class="form-control cadastro" type="text" inputmode="numeric" maxlength="11" formControlName="cpf" required></div>
-              </div>
-              <p *ngIf="formCadastro.touched && formCadastro.invalid" role="alert">Informe nome e CPF com 11 dígitos; se preenchido, o e-mail deve ser válido.</p>
-              <div style="text-align: right;" class="row">
-                <div class="col-6">
-                  <label for="cnpj">CNPJ:</label>
-                </div>
-                <div class="col-6">
-                  <input id="cnpj" class="form-control cadastro" type="text" name="cnpj" inputmode="numeric" size="14" maxlength="14" formControlName="cnpj">
-                </div>
-
-              </div>
-              <div style="text-align: right;" class="row">
-                <div class="col-6">
-                  <label for="nomeFantasia">Nome Fantasia: </label>
-                </div>
-                <div class="col-6">
-                  <input id="nomeFantasia" class="form-control cadastro" type="text" name="nomeFantasia" formControlName="nomeFantasia">
-                </div>
-
-              </div>
-              <div style="text-align: right;" class="row">
-                <div class="col-6">
-                  <label for="razaoSocial">Razão Social: </label>
-                </div>
-                <div class="col-6">
-                  <input id="razaoSocial" class="form-control cadastro" type="text" name="razaoSocial" formControlName="razaoSocial">
-                </div>
-              </div>
-              <br>
+          <div class="form-row">
+            <div class="form-group col-md-6">
+              <label for="nome">Nome:</label>
+              <input id="nome" class="form-control cadastro" type="text" formControlName="nome" required>
             </div>
-          </table>
+            <div class="form-group col-md-6">
+              <label for="cpf-cadastro">CPF:</label>
+              <input id="cpf-cadastro" class="form-control cadastro" type="text" inputmode="numeric" maxlength="11" formControlName="cpf" required>
+            </div>
+          </div>
+          <p class="erro" *ngIf="formCadastro.touched && formCadastro.invalid" role="alert">Informe nome e CPF com 11 dígitos; se preenchido, o e-mail deve ser válido.</p>
+          <div class="form-row">
+            <div class="form-group col-md-6">
+              <label for="cnpj">CNPJ:</label>
+              <input id="cnpj" class="form-control cadastro" type="text" name="cnpj" inputmode="numeric" maxlength="14" formControlName="cnpj">
+            </div>
+            <div class="form-group col-md-6">
+              <label for="nomeFantasia">Nome Fantasia:</label>
+              <input id="nomeFantasia" class="form-control cadastro" type="text" name="nomeFantasia" formControlName="nomeFantasia">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group col-12">
+              <label for="razaoSocial">Razão Social:</label>
+              <input id="razaoSocial" class="form-control cadastro" type="text" name="razaoSocial" formControlName="razaoSocial">
+            </div>
+          </div>
         </fieldset>
+
         <fieldset>
           <legend>Endereço</legend>
-          <table cellspacing="10">
-            <div>
-              <div style="text-align: right;" class="row">
-                <div class="col-6">
-                  <label for="rua">Rua:</label>
-                </div>
-                <div class="col-6">
-                  <input id="rua" class="form-control cadastro" type="text" name="rua" formControlName="rua">
-                </div>
-              </div>
-              <div style="text-align: right;" class="row">
-                <div class="col-6">
-                  <label for="numero">Numero:</label>
-                </div>
-                <div class="col-6">
-                  <input id="numero" class="form-control cadastro" type="text" name="numero" size="4" formControlName="numero">
-                </div>
-              </div>
-              <div style="text-align: right;" class="row">
-                <div class="col-6">
-                  <label for="bairro">Bairro: </label>
-                </div>
-                <div class="col-6">
-                  <input id="bairro" class="form-control cadastro" type="text" name="bairro" formControlName="bairro">
-                </div>
-              </div>
-
-              <div style="text-align: right;" class="row">
-                <div class="col-6">
-                  <label for="cidade">Cidade: </label>
-                </div>
-                <div class="col-6">
-                  <input id="cidade" class="form-control cadastro" type="text" name="cidade" formControlName="cidade">
-                </div>
-              </div>
-              <div style="text-align: right;" class="row">
-                <div class="col-6">
-                  <label for="cep">CEP: </label>
-                </div>
-                <div class="col-6">
-                  <input id="cep" class="form-control cadastro" type="text" name="cep" size="5" maxlength="5" formControlName="cep"> - <input type="text" name="cep2" size="3"
-                    maxlength="3" aria-label="Complemento do CEP" formControlName="cep2">
-                </div>
+          <div class="form-row">
+            <div class="form-group col-md-8">
+              <label for="rua">Rua:</label>
+              <input id="rua" class="form-control cadastro" type="text" name="rua" formControlName="rua">
+            </div>
+            <div class="form-group col-md-4">
+              <label for="numero">Numero:</label>
+              <input id="numero" class="form-control cadastro" type="text" name="numero" formControlName="numero">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group col-md-6">
+              <label for="bairro">Bairro:</label>
+              <input id="bairro" class="form-control cadastro" type="text" name="bairro" formControlName="bairro">
+            </div>
+            <div class="form-group col-md-6">
+              <label for="cidade">Cidade:</label>
+              <input id="cidade" class="form-control cadastro" type="text" name="cidade" formControlName="cidade">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group col-md-6">
+              <label for="cep">CEP:</label>
+              <div class="cep-grupo">
+                <input id="cep" class="form-control cadastro cep" type="text" name="cep" maxlength="5" formControlName="cep">
+                <span aria-hidden="true">-</span>
+                <input class="form-control cadastro cep2" type="text" name="cep2" maxlength="3" aria-label="Complemento do CEP" formControlName="cep2">
               </div>
             </div>
-          </table>
+          </div>
         </fieldset>
+
         <fieldset>
           <legend>Contatos</legend>
-          <div class="row">
-            <div class="col-6"><label for="email">E-mail:</label></div>
-            <div class="col-6"><input id="email" class="form-control cadastro" type="email" formControlName="email"></div>
-          </div>
-          <div class="row">
-            <div class="col-6"><label for="telefone">Telefone:</label></div>
-            <div class="col-6"><input id="telefone" class="form-control cadastro" type="tel" formControlName="telefone"></div>
+          <div class="form-row">
+            <div class="form-group col-md-6">
+              <label for="email">E-mail:</label>
+              <input id="email" class="form-control cadastro" type="email" formControlName="email">
+            </div>
+            <div class="form-group col-md-6">
+              <label for="telefone">Telefone:</label>
+              <input id="telefone" class="form-control cadastro" type="tel" formControlName="telefone">
+            </div>
           </div>
         </fieldset>
-        <br />
-        <button type="submit" class="btn btn-outline-primary">Cadastrar</button>
-      </form>
 
+        <div class="acoes">
+          <button type="submit" class="btn btn-outline-primary">Cadastrar</button>
+        </div>
+      </form>
     </div>
   </div>
 </div>

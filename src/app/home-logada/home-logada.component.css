@@ -1,53 +1,99 @@
-
-/* TODO(mdc-migration): The following rule targets internal classes of card that may no longer apply for the MDC version. */
-mat-card {
-    height: 250px;
-    background-color: black;
-    color: honeydew;
-}
-h3,
-h5,
-p,
-b {
-    font-family: 'Times New Roman', Times, serif;
-}
-.logo-investimentos {
-    font-size: 60px;
-    position: relative;
-    left: 95px;
-}
-.poupanca-logo {
-    font-size: 60px;
-    position: relative;
-    left: 95px; 
-}
-.custom-height {
-    height: auto;
-    margin-top: 10px;
-    margin-bottom:10px;
-}
-.area-logada {
-    height: 15vh;
-    padding: 30px;
-    background: b#dcbc81;
-    color: #fff;
-    box-shadow: 0 2px 5px -2px grey;
-}
-h1{
-    font-family: 'Times New Roman', Times, serif;
+h1 {
+    margin: 0;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    overflow-wrap: anywhere;
 }
 
-.perfil .col-md-3{
-    box-shadow: 3px 5px 3px rgb(179, 174, 174);
-    border-left: 1px solid rgb(179, 177, 177);
-    border-top: 1px solid rgb(179, 177, 177);
+.pagina-perfil {
+    padding-top: 32px;
+    padding-bottom: 32px;
 }
-.perfil .col-md-9{
-    box-shadow: 3px 5px 3px rgb(179, 174, 174);
-    border-left: 1px solid rgb(179, 177, 177);
-    border-top: 1px solid rgb(179, 177, 177);
+
+.perfil {
+    box-sizing: border-box;
+    max-width: 760px;
+    margin: 0 auto;
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--color-beige);
 }
+
+.perfil-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--color-beige);
+}
+
+.perfil-header img {
+    flex: 0 0 auto;
+    width: 64px;
+}
+
+.perfil-header > div {
+    min-width: 0;
+}
+
+.perfil-titulo {
+    margin: 0 0 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.85rem;
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.perfil-corpo {
+    padding: 24px;
+}
+
+.perfil section {
+    margin-bottom: 20px;
+}
+
+.perfil h2 {
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--color-beige);
+    font-size: 1.25rem;
+    color: var(--color-walnut);
+}
+
 .perfil label {
     display: block;
+    margin-bottom: 6px;
     overflow-wrap: anywhere;
+}
+
+.perfil label span {
+    font-weight: bold;
+}
+
+.aviso {
+    margin: 4px 0 0;
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-beige);
+    border-left: 4px solid var(--color-terracotta);
+    background-color: var(--color-background);
+    color: var(--color-walnut);
+}
+
+@media (max-width: 575.98px) {
+    .pagina-perfil {
+        padding-top: 16px;
+        padding-bottom: 16px;
+    }
+
+    .perfil-header,
+    .perfil-corpo {
+        padding: 16px;
+    }
+
+    .perfil-header img {
+        width: 48px;
+    }
 }

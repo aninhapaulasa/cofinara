@@ -1,6 +1,7 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder } from '@angular/forms';
-import { Router } from '@angular/router';
+import { NavigationEnd, Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { ModalNotCadastroComponent } from '../modal-not-cadastro/modal-not-cadastro.component';
 import { SingletonRouterService } from '../../services/singletonRouter.service';
@@ -13,7 +14,8 @@ import { AuthService } from '../../../auth.service';
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
-export class HeaderComponent implements OnInit {
+export class HeaderComponent implements OnInit, OnDestroy {
+  private navegacaoSub: Subscription;
   formLogin;
   theEvent;
   key;
@@ -28,11 +30,26 @@ export class HeaderComponent implements OnInit {
     public dialog: MatDialog) { }
 
   ngOnInit() {
+    this.navegacaoSub = this.router.events.subscribe(evento => {
+      if (evento instanceof NavigationEnd) {
+        this.fecharMenu();
+      }
+    });
     this.formLogin = this.fb.group({
       cpf: ['']
     });
 
   }
+  ngOnDestroy() {
+    this.navegacaoSub?.unsubscribe();
+  }
+
+  // O Bootstrap controla o colapso pela classe "show"; o aria-expanded é mantido em sincronia.
+  fecharMenu() {
+    document.getElementById('navbarTogglerDemo02')?.classList.remove('show');
+    document.querySelector('.navbar-toggler')?.setAttribute('aria-expanded', 'false');
+  }
+
   // regexp
   onlynumber(evt) {
     this.theEvent = evt || window.event;

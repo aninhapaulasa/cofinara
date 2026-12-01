@@ -16,6 +16,7 @@ const routes: Routes = [
   { path: 'home-logada', component: HomeLogadaComponent, canActivate: [AuthGuard], title: 'Perfil | Cofinara' },
   { path: 'acesso-negado', component: AcessoNegadoComponent, title: 'Acesso negado | Cofinara' },
   { path: 'login', component: LoginComponent, title: 'Entrar | Cofinara' },
+  { path: '**', redirectTo: '' },
 ];
 
 @NgModule({

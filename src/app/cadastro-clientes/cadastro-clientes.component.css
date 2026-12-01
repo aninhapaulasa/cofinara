@@ -1,86 +1,108 @@
+.pagina-cadastro {
+    padding-top: 32px;
+    padding-bottom: 32px;
+}
+
 .box-cadastro {
-    width: min(500px, 100%);
-    margin-top: 40px;
-    margin-bottom: 10px;
-    box-shadow: 3px 5px 3px rgb(179, 174, 174);
-    border-left: 1px solid rgb(179, 177, 177);
-    border-top: 1px solid rgb(179, 177, 177);
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--color-beige);
+}
 
+.titulo-cad {
+    background-color: var(--color-primary);
+    padding: 16px;
+}
 
+h3 {
+    margin: 0;
+    font-weight: bold;
+    color: var(--color-on-dark);
+}
 
-    /* background-image: linear-gradient(rgb(168, 207, 240), rgb(33, 51, 33)); */
-    
+.corpo-cadastro {
+    padding: 24px;
+}
+
+.aviso {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+fieldset {
+    min-width: 0;
+    margin-bottom: 24px;
+    padding: 0 16px 8px;
+    border: 1px solid var(--color-beige);
+    border-radius: var(--radius);
+}
+
+legend {
+    width: auto;
+    margin-bottom: 8px;
+    padding: 0 8px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+label {
+    margin-bottom: 4px;
+    font-weight: 500;
 }
 
 .cadastro {
-    width: 100%;
-    height: 32px;
-    border-bottom: 1px solid black;
-    outline: none;
-    
+    height: 38px;
+}
+
+.cep-grupo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cep {
+    flex: 0 0 110px;
+}
+
+.cep2 {
+    flex: 0 0 80px;
+}
+
+.erro {
+    margin: 0 0 16px;
+    padding: 8px 12px;
+    border-radius: var(--radius);
+    border: 1px solid #f5c6cb;
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.acoes {
+    text-align: center;
 }
 
 .btn-outline-primary {
-    width: 120px;
-    margin: 20px;
-    left: 350px;
-
-}
-.in1{
-    margin-left: 30px;
+    min-width: 140px;
 }
 
-h3{
-    font-family: 'Times New Roman';
-    margin-top: 15px;
-    font-weight: bold;
-    color: aliceblue;
-}
-input{
-    border: 0px;
-    padding-left: 0px;
+@media (max-width: 575.98px) {
+    .pagina-cadastro {
+        padding-top: 16px;
+        padding-bottom: 16px;
+    }
 
-}
-fieldset {
-    margin-bottom: 25px;
-    box-shadow: 1px 2px 1px rgb(179, 174, 174);
-    border-left: 1px solid rgb(179, 177, 177);
-    padding: 0 10px 10px;
-    border-top: 2px groove !important;
-    margin-left: 15px;
-    margin-right: 15px;
-  }
+    .corpo-cadastro {
+        padding: 16px 12px;
+    }
 
-  legend{
-      font-family: 'Times New Roman', Times, serif;
-      padding-left: 10px;
-      font-size: large;
-      border: 1px solid black;
-  }
-
-  label{
-    font-family: 'Times New Roman', Times, serif;
-    padding-top: 10px;
-    margin-bottom: 0px;
-  }
-
-  .col-6{
-      padding-left: 0px;
-  }
-.col-12{
-    padding: 0%;
-}
-.titulo-cad{
-    background-color: #007bff;; 
-    border: 20px solid #007bff;;
-}
-
-@media (max-width: 575px) {
-    .box-cadastro .col-6 {
-        flex: 0 0 100%;
-        max-width: 100%;
-        text-align: left;
+    fieldset {
+        padding: 0 12px 4px;
     }
 }
-
-

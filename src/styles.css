@@ -3,3 +3,129 @@
 
 @import "~bootstrap/dist/css/bootstrap.css";
 
+
+:root {
+  --color-background: #EBEFEE;
+  --color-beige: #CCB499;
+  --color-caramel: #C8906D;
+  --color-terracotta: #BB6C43;
+  --color-walnut: #4A413C;
+  --color-surface: #FFFFFF;
+  --color-primary: #A65330;
+  --color-primary-hover: #8C4426;
+  --color-text: #4A413C;
+  --color-on-dark: #FFFFFF;
+  --color-focus-ring: rgba(187, 108, 67, 0.3);
+  --radius: 8px;
+  --shadow-soft: 0 2px 8px rgba(74, 65, 60, 0.15);
+  --font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-family);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-walnut);
+}
+
+a {
+  color: var(--color-primary);
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+.navbar.bg-dark {
+  background-color: var(--color-walnut) !important;
+}
+
+.navbar-dark .navbar-brand {
+  color: var(--color-on-dark);
+}
+
+.btn {
+  border-radius: var(--radius);
+}
+
+.btn-outline-light:hover {
+  color: var(--color-walnut);
+}
+
+.btn-outline-primary,
+.btn-outline-dark {
+  color: var(--color-on-dark);
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus,
+.btn-outline-primary:not(:disabled):not(.disabled):active,
+.btn-outline-dark:hover,
+.btn-outline-dark:focus,
+.btn-outline-dark:not(:disabled):not(.disabled):active {
+  color: var(--color-on-dark);
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.btn:focus,
+.btn.focus,
+.btn-outline-primary:not(:disabled):not(.disabled):active:focus,
+.btn-outline-dark:not(:disabled):not(.disabled):active:focus {
+  box-shadow: 0 0 0 0.2rem var(--color-focus-ring);
+}
+
+.form-control {
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-beige);
+  border-radius: var(--radius);
+}
+
+.form-control:focus {
+  color: var(--color-text);
+  border-color: var(--color-terracotta);
+  box-shadow: 0 0 0 0.2rem var(--color-focus-ring);
+}
+
+.dropdown-menu {
+  border: 1px solid var(--color-beige);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+
+.mat-mdc-dialog-surface {
+  border-radius: var(--radius) !important;
+}
+
+.mat-mdc-dialog-surface app-modal-not-cadastro {
+  display: block;
+  padding: 24px;
+  color: var(--color-text);
+}
+
+.mat-mdc-dialog-surface app-modal-not-cadastro h1 {
+  font-size: 1.5rem;
+  color: var(--color-primary);
+  margin-bottom: 12px;
+}
+
+.mat-mdc-dialog-surface app-modal-not-cadastro p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+app-footer {
+  margin-top: auto;
+}

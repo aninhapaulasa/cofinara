@@ -59,7 +59,7 @@ export class LoginComponent implements OnInit {
 
   openDialog() {
     const dialogRef = this.dialog.open(ModalNotCadastroComponent, {
-      height: '350px'
+      maxWidth: '90vw'
     });
 
     dialogRef.afterClosed().subscribe(result => {
